@@ -1,0 +1,84 @@
+---
+- name: Configure the common ansible settings
+  hosts: all
+  become: true
+  become_user: root
+  vars_files:
+    - ../vars/user.yaml
+  roles:
+    - role: annie444.homelab.common
+      tags:
+        - common
+      vars:
+        common_admin_user: "{{ admin_user }}"
+        common_admin_uid: 1001
+        common_admin_group: "{{ admin_user }}"
+        common_admin_gid: 1001
+        common_admin_shell: /bin/bash
+        common_admin_home_dir: "/home/{{ admin_user }}"
+        common_admin_password: "{{ admin_password }}"
+
+        common_hostname: "{{ hostname }}"
+        common_domain: "{{ domain }}"
+
+        common_journald_persistent: true
+        common_journald_max_disk_size: 4096
+        common_journald_max_file_size: 102
+        common_journald_per_user: true
+        common_journald_compression: true
+        common_journald_forward_to_syslog: true
+        common_journald_keep_free: 10240
+
+        common_dns_servers:
+          - 1.1.1.1#one.one.one.one
+          - 9.9.9.9#dns.quad9.net
+          - 2606:4700:4700::1111#one.one.one.one
+          - 2620:fe::9#dns.quad9.net
+        common_dns_servers_fallback:
+          - 149.112.112.112#dns.quad9.net
+          - 1.0.0.1#one.one.one.one
+          - 2620:fe::fe#dns.quad9.net
+          - 2606:4700:4700::1001#one.one.one.one
+        common_dns_over_tls: "yes"
+        common_dnssec: true
+
+        common_login_password_min_length: 12
+        common_os_hardening: true
+        common_os_hardening_interactive_timeout: 300
+        common_os_hardening_fips: false
+        common_os_hardening_kernel_ia32_emulation: true
+        common_os_hardening_localpkg_gpgcheck: true
+        common_allow_bluetooth: false
+        common_allow_thunderbolt: false
+        common_allow_usb: false
+        common_cpu_vulnerabilities_mitigation: auto
+        common_grub_auto_hide: false
+
+        common_ssh_hardening: true
+        common_ssh_authorized_key: "{{ ssh_key }}"
+
+        common_dnf_nodocs: false
+        common_dnf_install_weak_deps: false
+        common_dnf_keepcache: true
+        common_dnf_fastestmirror: false
+        common_dnf_automatic_upgrade_type: default
+        common_dnf_automatic_on_shutdown: true
+        common_dnf_automatic_restart: false
+
+        common_ntp_provider: chrony
+        common_ntp_servers:
+          - hostname: 0.pool.ntp.org
+            pool: true
+          - hostname: 1.pool.ntp.org
+            pool: true
+          - hostname: 2.pool.ntp.org
+            pool: true
+          - hostname: 3.pool.ntp.org
+            pool: true
+        common_dhcp_ntp_servers: false
+        common_ntp_ip_family: all
+
+        common_random_mac: false
+        common_guest_qemu: true
+        common_fs_cache: true
+# vim: set ft=yaml.ansible:

@@ -1,0 +1,5 @@
+.*.pass
+.*.pass.sh
+!.*.example.pass
+!.*.example.pass.sh
+.venv/

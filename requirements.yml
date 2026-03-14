@@ -1,0 +1,20 @@
+---
+collections:
+  - name: ansible.posix
+    version: "*"
+    type: galaxy
+  - name: ansible.utils
+    version: "*"
+    type: galaxy
+  - name: community.general
+    version: "*"
+    type: galaxy
+  - name: containers.podman
+    version: "*"
+    type: galaxy
+  - name: community.crypto
+    version: "*"
+    type: galaxy
+  - name: annie444.homelab
+    version: "*"
+    type: galaxy

@@ -1,0 +1,5 @@
+---
+eu:
+  hosts:
+    eu-nbg1-1:
+      hostname: eu-nbg1-1
